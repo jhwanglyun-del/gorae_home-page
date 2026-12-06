@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { BRAND_INFO, MENU_ITEMS, REVIEWS } from '../data/mockData';
+import { supabase } from '../lib/supabase';
 import MenuDetailModal from '../components/MenuDetailModal';
 import { 
   Sparkles, ExternalLink, Calendar, Clock, MapPin, 
@@ -22,6 +23,8 @@ export default function HomePage({ onOpenAuth }) {
   const [activeCategory, setActiveCategory] = useState('전체');
   const [selectedMenu, setSelectedMenu] = useState(null);
   const [reserveSuccess, setReserveSuccess] = useState(false);
+  const [reserveError, setReserveError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [isMenuExpanded, setIsMenuExpanded] = useState(false);
   const [reserveForm, setReserveForm] = useState({
     name: '',
@@ -57,34 +60,28 @@ export default function HomePage({ onOpenAuth }) {
     setReserveForm(prev => ({ ...prev, phone: formatted }));
   };
 
-  const handleReservationSubmit = (e) => {
+  const handleReservationSubmit = async (e) => {
     e.preventDefault();
-    
-    // Save to localStorage for AdminPage sync
-    const newReservation = {
-      id: Date.now(),
-      name: reserveForm.name,
-      phone: reserveForm.phone,
-      date: reserveForm.date,
-      time: reserveForm.time,
-      guests: reserveForm.guests,
-      note: reserveForm.note,
-      status: '접수대기',
-      createdAt: new Date().toLocaleString()
-    };
-
-    try {
-      const existing = JSON.parse(localStorage.getItem('gorae_reservations') || '[]');
-      localStorage.setItem('gorae_reservations', JSON.stringify([newReservation, ...existing]));
-    } catch (err) {
-      console.warn('예약 로컬 저장 실패:', err);
+    if (submitting) return;
+    setReserveError('');
+    setReserveSuccess(false);
+    if (!reserveForm.name.trim() || !/^01[016789]-?\d{3,4}-?\d{4}$/.test(reserveForm.phone) || reserveForm.date < getTodayDate()) {
+      setReserveError('성함, 연락처 및 방문 날짜를 확인해 주세요.');
+      return;
     }
-
-    setReserveSuccess(true);
-    setTimeout(() => {
-      setReserveSuccess(false);
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.from('gorae_reservations').insert({
+        name: reserveForm.name.trim(), phone: reserveForm.phone,
+        date: reserveForm.date, time: reserveForm.time, guests: reserveForm.guests,
+        note: reserveForm.note.trim()
+      });
+      if (error) throw error;
+      setReserveSuccess(true);
       setReserveForm({ name: '', phone: '', date: getTodayDate(), time: '18:00', guests: '2명', note: '' });
-    }, 4000);
+    } catch {
+      setReserveError('예약 신청 결과를 확인할 수 없습니다. 중복 신청을 피하려면 매장에 전화로 확인해 주세요.');
+    } finally { setSubmitting(false); }
   };
 
 
@@ -639,9 +636,10 @@ export default function HomePage({ onOpenAuth }) {
                 실시간 단체/테이블 예약 신청
               </h3>
               <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
-                온라인으로 사전 예약하시면 기다림 없이 편안하게 이용하실 수 있습니다.
+                예약 요청은 매장 확인 후 확정됩니다.
               </p>
 
+              {reserveError && <p role="alert" style={{ color: '#B91C1C' }}>{reserveError} <a href="tel:050714960148">매장 전화</a></p>}
               {reserveSuccess && (
                 <div style={{
                   backgroundColor: '#DCFCE7',
@@ -656,7 +654,7 @@ export default function HomePage({ onOpenAuth }) {
                   gap: '0.5rem'
                 }}>
                   <CheckCircle2 size={20} />
-                  <span>예약 신청이 접수되었습니다! 매장에서 확인 후 안내 문자를 드립니다.</span>
+                  <span>예약 요청이 저장되었습니다. 매장 확인 전에는 예약이 확정되지 않습니다.</span>
                 </div>
               )}
 
@@ -750,10 +748,11 @@ export default function HomePage({ onOpenAuth }) {
 
                 <button
                   type="submit"
+                  disabled={submitting}
                   className="btn btn-primary"
                   style={{ width: '100%', padding: '0.85rem', marginTop: '0.5rem', fontWeight: 700 }}
                 >
-                  예약 신청하기
+                  {submitting ? '신청 중...' : '예약 신청하기'}
                 </button>
               </form>
             </div>
