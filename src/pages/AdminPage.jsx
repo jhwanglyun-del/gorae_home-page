@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { supabase } from '../lib/supabase';
 import { 
   ADMIN_STATS, REALTIME_CUSTOMERS, TIER_DISTRIBUTION, 
   CUSTOMER_LIST, SALES_TREND_WEEKLY, MENU_SALES_SHARE, HOURLY_PEAK_TRAFFIC 
@@ -31,23 +32,30 @@ export default function AdminPage({ onNavigate }) {
   const [reportPeriod, setReportPeriod] = useState('monthly');
   const [downloadToast, setDownloadToast] = useState(false);
 
-  // Online Reservations synced with localStorage
-  const [reservations, setReservations] = useState(() => {
+  const [reservations, setReservations] = useState([]);
+  const [reservationError, setReservationError] = useState('');
+  const [reservationLoading, setReservationLoading] = useState(true);
+  const refreshReservations = async () => {
+    setReservationLoading(true);
+    setReservationError('');
     try {
-      return JSON.parse(localStorage.getItem('gorae_reservations') || '[]');
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      if (authError || user?.app_metadata?.gorae_reservation_admin !== true) throw new Error('permission');
+      const { data, error } = await supabase.from('gorae_reservations').select('id,name,phone,date,time,guests,note,status,created_at').order('created_at', { ascending: false });
+      if (error) throw error;
+      setReservations(data.map(r => ({ ...r, createdAt: new Date(r.created_at).toLocaleString('ko-KR') })));
     } catch {
-      return [];
-    }
-  });
-
-  const handleUpdateReservationStatus = (id, newStatus) => {
-    const updated = reservations.map(r => r.id === id ? { ...r, status: newStatus } : r);
-    setReservations(updated);
+      setReservations([]);
+      setReservationError('예약 목록을 불러올 수 없습니다. 관리자 권한과 연결 상태를 확인해 주세요.');
+    } finally { setReservationLoading(false); }
+  };
+  useEffect(() => { refreshReservations(); }, []);
+  const handleUpdateReservationStatus = async (id, newStatus) => {
     try {
-      localStorage.setItem('gorae_reservations', JSON.stringify(updated));
-    } catch (e) {
-      console.warn('예약 상태 로컬 저장 실패:', e);
-    }
+      const { data, error } = await supabase.from('gorae_reservations').update({ status: newStatus }).eq('id', id).select('id').single();
+      if (error || !data) throw new Error('update failed');
+      await refreshReservations();
+    } catch { setReservationError('예약 상태 변경에 실패했습니다. 다시 확인해 주세요.'); }
   };
 
   // Memoized filter logic for Customer Management
@@ -203,9 +211,9 @@ export default function AdminPage({ onNavigate }) {
         <div style={{ padding: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.1)', fontSize: '0.8rem', color: '#A09385' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.5rem' }}>
             <Shield size={14} color="#03C75A" />
-            <span style={{ color: '#FFFFFF', fontWeight: 600 }}>최고관리자 권한</span>
+            <span style={{ color: '#FFFFFF', fontWeight: 600 }}>관리자 센터</span>
           </div>
-          <div>마지막 동기화: 실시간 연결됨</div>
+          <div>예약 목록은 새로고침으로 확인</div>
           <button
             onClick={() => onNavigate('/')}
             className="btn btn-outline"
@@ -368,13 +376,7 @@ export default function AdminPage({ onNavigate }) {
                   </span>
                 </div>
                 <button
-                  onClick={() => {
-                    try {
-                      setReservations(JSON.parse(localStorage.getItem('gorae_reservations') || '[]'));
-                    } catch {
-                      setReservations([]);
-                    }
-                  }}
+                  onClick={refreshReservations}
                   className="btn btn-outline"
                   style={{ padding: '0.4rem 0.75rem', fontSize: '0.8rem' }}
                 >
@@ -383,7 +385,8 @@ export default function AdminPage({ onNavigate }) {
                 </button>
               </div>
 
-              {reservations.length === 0 ? (
+              {reservationError && <p role="alert" style={{ color: '#B91C1C' }}>{reservationError}</p>}
+              {reservationLoading ? <p>예약 목록 확인 중...</p> : reservationError ? null : reservations.length === 0 ? (
                 <div style={{
                   padding: '2rem',
                   textAlign: 'center',
@@ -392,7 +395,7 @@ export default function AdminPage({ onNavigate }) {
                   borderRadius: '10px',
                   fontSize: '0.9rem'
                 }}>
-                  접수된 온라인 예약 내역이 없습니다. (홈페이지에서 테이블 예약을 신청하면 실시간 동기화됩니다.)
+                  접수된 온라인 예약 내역이 없습니다.
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
