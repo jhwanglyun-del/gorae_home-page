@@ -158,7 +158,7 @@ export default function MenuDetailModal({ item, onClose }) {
             target="_blank"
             rel="noopener noreferrer"
             className="btn"
-            style={{ width: '100%', minHeight: '52px', backgroundColor: 'var(--brand-primary)', color: '#1E1E1E', fontSize: '1.0625rem', fontWeight: 700 }}
+            style={{ width: '100%', minHeight: '52px', backgroundColor: 'var(--coral-soft)', color: '#1E1E1E', fontSize: '1.0625rem', fontWeight: 700 }}
           >
             네이버로 예약하기
           </a>

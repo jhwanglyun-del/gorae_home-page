@@ -1,5 +1,5 @@
-/* 메인 페이지. 브랜드 색: 코랄 #DD6857, 블랙 #1E1E1E, 아이보리 #FCFAF8 */
-.home { --coral: #DD6857; --black: #1E1E1E; --ivory: #FCFAF8; --line: #E4DDD6; --soft: #5C5652; color: var(--black); background: var(--ivory); font-size: 1.0625rem; line-height: 1.75; word-break: keep-all; }
+/* 메인 페이지. 로고·연도는 코랄 #DD6857, 넓은 면·버튼은 연한 코랄(--coral-soft), 블랙 #1E1E1E, 아이보리 #FCFAF8 */
+.home { --coral: var(--coral-soft); --black: #1E1E1E; --ivory: #FCFAF8; --line: #E4DDD6; --soft: #5C5652; color: var(--black); background: var(--ivory); font-size: 1.0625rem; line-height: 1.75; word-break: keep-all; }
 .home section { scroll-margin-top: 68px; }
 .home h1, .home h2 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.22; text-wrap: balance; }
 .home h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); }
@@ -9,7 +9,7 @@
 .home .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .home .btn { min-height: 54px; padding: 0 1.6rem; font-size: 1.0625rem; font-weight: 700; border-radius: 6px; }
 .home .btn-coral { background: var(--coral); color: var(--black); }
-.home .btn-coral:hover { background: #E98070; }
+.home .btn-coral:hover { background: #F4AFA3; }
 .home .btn-black { background: var(--black); color: #fff; }
 .home .btn-black:hover { background: #000; }
 .home .btn-line { border: 1.5px solid rgba(255, 255, 255, 0.55); color: #fff; }
@@ -43,7 +43,7 @@
 .home .history .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 3rem 4rem; align-items: start; }
 .home .history li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.5rem; padding-bottom: 2.5rem; }
 .home .history li:last-child { padding-bottom: 0; }
-.home .year { font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: #C24F3E; font-variant-numeric: tabular-nums; }
+.home .year { font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--brand-primary); font-variant-numeric: tabular-nums; }
 .home .history li p { color: var(--soft); margin-top: 0.3rem; }
 
 .home .menu { background: #fff; padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
