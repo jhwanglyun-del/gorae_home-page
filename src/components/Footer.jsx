@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
-        <img src="/images/logo_small.webp" alt="" width="64" height="62" loading="lazy" />
+        <img src="/images/logo_lockup_dark.webp" alt="고래부대찌개 프리미엄 수제햄, SINCE 2011" width="1012" height="235" loading="lazy" />
         <div>
           <strong>수제햄 고래부대찌개 오창본점</strong>
           <p>{BRAND_INFO.address}</p>

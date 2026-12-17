@@ -37,8 +37,7 @@ export default function Header({ currentPath, user, onNavigate, onOpenAuth, onSi
     <header className="site-header">
       <div className="container site-header-row">
         <a className="site-brand" href="/" onClick={(event) => { event.preventDefault(); setMenuOpen(false); onNavigate('/'); }}>
-          <img src="/images/logo_small.webp" alt="" width="44" height="42" />
-          <span>수제햄 고래부대찌개</span>
+          <img src="/images/logo_lockup.webp" alt="고래부대찌개 프리미엄 수제햄, SINCE 2011" width="1012" height="235" />
         </a>
 
         {currentPath === '/admin' ? (

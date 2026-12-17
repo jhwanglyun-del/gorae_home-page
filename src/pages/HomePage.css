@@ -1,6 +1,6 @@
 /* 메인 페이지. 로고·연도·띠·버튼은 #EE6044(--coral-soft), 블랙 #1E1E1E, 아이보리 #FCFAF8 */
 .home { --coral: var(--coral-soft); --black: #1E1E1E; --ivory: #FCFAF8; --line: #E4DDD6; --soft: #5C5652; color: var(--black); background: var(--ivory); font-size: 1.0625rem; line-height: 1.75; word-break: keep-all; }
-.home section { scroll-margin-top: 68px; }
+.home section { scroll-margin-top: 80px; }
 .home h1, .home h2 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.22; text-wrap: balance; }
 .home h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); }
 .home h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
@@ -18,7 +18,7 @@
 
 .home .hero { position: relative; background: #0d0c0f; color: #fff; overflow: hidden; }
 .home .hero-photo { position: absolute; right: 0; top: 0; width: 66%; height: 100%; object-fit: cover; object-position: 40% 50%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
-.home .hero-copy { position: relative; min-height: min(740px, calc(100vh - 68px)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: 4rem; }
+.home .hero-copy { position: relative; min-height: min(740px, calc(100vh - 80px)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: 4rem; }
 .home .hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.5rem); line-height: 1.16; }
 .home .hero p { max-width: 25em; margin-top: 1.5rem; font-size: 1.1875rem; color: #E9E4E0; }
 

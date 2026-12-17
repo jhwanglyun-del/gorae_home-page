@@ -200,9 +200,9 @@ input, select, textarea {
 
 /* Site header */
 .site-header { position: sticky; top: 0; z-index: 100; background: #FCFAF8; border-bottom: 1px solid #E4DDD6; }
-.site-header-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 68px; }
+.site-header-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 80px; }
 .site-brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.1875rem; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
-.site-brand img { width: 42px; height: auto; }
+.site-brand img { width: 250px; height: auto; }
 .desktop-nav { display: flex; gap: 1.6rem; margin-left: auto; }
 .desktop-nav a { font-weight: 600; padding: 0.75rem 0; white-space: nowrap; }
 .desktop-nav a:hover { text-decoration: underline; text-decoration-color: var(--brand-primary); text-decoration-thickness: 3px; text-underline-offset: 8px; }
@@ -220,7 +220,7 @@ input, select, textarea {
 /* Site footer */
 .site-footer { background: #1E1E1E; color: #D8D1CC; padding: 3.5rem 0; line-height: 1.75; }
 .site-footer .container { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5rem 2rem; }
-.site-footer img { width: 64px; height: auto; }
+.site-footer img { width: 280px; height: auto; }
 .site-footer strong { color: #fff; font-size: 1.125rem; }
 .footer-links { display: flex; flex-direction: column; margin-left: auto; }
 .footer-links a { text-decoration: underline; text-underline-offset: 4px; padding: 0.3rem 0; }
@@ -229,9 +229,10 @@ input, select, textarea {
 /* Mobile quick bar */
 .floating-quick-bar { display: none; }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .desktop-nav, .desktop-account { display: none; }
   .mobile-menu-btn { display: inline-flex; }
+  .site-brand img { width: 230px; }
 }
 @media (max-width: 768px) {
   .floating-quick-bar { position: fixed; inset: auto 0 0; z-index: 90; display: grid; grid-template-columns: 1fr 1fr 1.5fr; background: #fff; border-top: 1px solid #E4DDD6; padding-bottom: env(safe-area-inset-bottom); }
