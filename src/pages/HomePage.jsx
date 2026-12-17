@@ -51,8 +51,8 @@ export default function HomePage() {
         <div className="ham-main">
           <img src="/images/ham_artisan.webp" width="1024" height="680" loading="lazy" alt="작업대에서 수제 소시지를 만드는 모습" />
           <div className="ham-copy">
-            <h2>고기가 97%면<br />그냥 고기입니다</h2>
-            <p>햄학교에서 배운 남편이 개발한 레시피로 햄과 소시지를 직접 만듭니다.</p>
+            <h2>수제고집</h2>
+            <p>햄학교에서 배운 남편이 개발한 레시피로 햄과 소시지를 직접 만듭니다. 손이 더 가더라도, 넣지 않기로 한 것은 끝까지 넣지 않습니다.</p>
             <ul>
               <li>전분을 넣지 않습니다</li>
               <li>결착제를 넣지 않습니다</li>
