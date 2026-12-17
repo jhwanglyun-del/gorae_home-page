@@ -15,7 +15,7 @@
   --text-light: #FCFAF8;
   
   --brand-primary: #DD6857;
-  --coral-soft: #EB8F80; /* 넓은 면과 버튼에 쓰는 연한 코랄 */
+  --coral-soft: #F18466; /* 넓은 면과 버튼. 인쇄용 C0 M60 Y60 K0을 화면색으로 바꾼 값 */
   --brand-primary-hover: #C65443;
   --brand-secondary: #D97706;
   --brand-accent: #E58577;
@@ -162,7 +162,7 @@ input, select, textarea {
 }
 
 .btn-primary:hover {
-  background-color: #F0A092;
+  background-color: #F59C83;
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(221, 104, 87, 0.4);
 }

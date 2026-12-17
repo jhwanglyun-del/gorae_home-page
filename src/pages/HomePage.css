@@ -9,7 +9,7 @@
 .home .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .home .btn { min-height: 54px; padding: 0 1.6rem; font-size: 1.0625rem; font-weight: 700; border-radius: 6px; }
 .home .btn-coral { background: var(--coral); color: var(--black); }
-.home .btn-coral:hover { background: #F0A092; }
+.home .btn-coral:hover { background: #F59C83; }
 .home .btn-black { background: var(--black); color: #fff; }
 .home .btn-black:hover { background: #000; }
 .home .btn-line { border: 1.5px solid rgba(255, 255, 255, 0.55); color: #fff; }
@@ -73,7 +73,7 @@
 .home .visit-grid p { margin-top: 1.25rem; color: #DDD6D1; max-width: 28em; }
 .home .visit dl { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); align-content: start; }
 .home .visit dt, .home .visit dd { padding: 0.75rem 0; border-top: 1px solid #45403D; }
-.home .visit dt { color: #F0A093; font-weight: 600; }
+.home .visit dt { color: #F5A48C; font-weight: 600; }
 .home .visit dd a { text-decoration: underline; text-underline-offset: 4px; }
 
 .home .franchise { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
