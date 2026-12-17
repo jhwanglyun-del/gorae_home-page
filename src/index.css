@@ -15,7 +15,7 @@
   --text-light: #FCFAF8;
   
   --brand-primary: #DD6857;
-  --coral-soft: #F2724F; /* 넓은 면과 버튼. 인쇄용 C0 M60 Y60 K0보다 주홍에 가깝게 맞춘 화면색 */
+  --coral-soft: #F2724F; /* 로고, 연도, 넓은 면, 버튼. 인쇄용 C0 M60 Y60 K0보다 주홍에 가깝게 맞춘 화면색 */
   --brand-primary-hover: #C65443;
   --brand-secondary: #D97706;
   --brand-accent: #E58577;
