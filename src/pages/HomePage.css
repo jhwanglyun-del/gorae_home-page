@@ -35,7 +35,8 @@
 .home .ham-copy { padding: 4rem 2rem 4rem 3rem; }
 .home .ham-copy h2 { font-size: clamp(3.25rem, 6.6vw, 5.5rem); line-height: 1.1; }
 .home .ham-copy p { margin: 1.5rem 0 2rem; color: #E4DEDA; max-width: 24em; }
-.home .ham-copy li { padding: 0.85rem 0; border-top: 1px solid #45403D; font-size: 1.1875rem; font-weight: 600; }
+.home .ham-copy ol { list-style: decimal; padding-left: 1.5em; }
+.home .ham-copy li { padding: 0.85rem 0 0.85rem 0.2em; word-break: keep-all; border-top: 1px solid #45403D; font-size: 1.1875rem; font-weight: 600; }
 .home .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; padding-block: 4.5rem 6rem; }
 .home .principles h3 { font-size: 1.625rem; margin-bottom: 0.75rem; }
 .home .principles p { color: #D8D1CC; max-width: 30em; }
