@@ -53,6 +53,8 @@
 .home .awards .container { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
 .home .awards img { width: 100%; height: auto; border-radius: 4px; }
 .home .awards ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 4rem; margin-top: 0.75rem; }
+.home .stores li { align-content: start; }
+.home .awards h3 { overflow-wrap: anywhere; }
 .home .awards li { grid-template-columns: 6rem minmax(0, 1fr); padding-bottom: 0; }
 
 .home .menu { background: #fff; padding: clamp(4.5rem, 9vw, 7.5rem) 0; }

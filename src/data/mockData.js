@@ -11,7 +11,7 @@ export const BRAND_INFO = {
   address: "충북 청주시 청원구 오창읍 중심상업2로 13",
   businessHours: "매일 10:30 ~ 21:20",
   breakTime: "16:00 ~ 17:00",
-  lastOrder: "20:20",
+  lastOrder: "20:40",
   holidays: "연중무휴 (설날·추석에 각 2일 쉽니다)"
 };
 
