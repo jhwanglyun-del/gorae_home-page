@@ -587,7 +587,7 @@ export default function SignupPage({ onNavigate, onOpenAuth }) {
               marginTop: '0.5rem',
               cursor: isFormValid && !loading ? 'pointer' : 'not-allowed',
               transition: 'all 0.2s',
-              boxShadow: isFormValid ? '0 4px 14px rgba(221, 104, 87, 0.35)' : 'none'
+              boxShadow: isFormValid ? '0 4px 14px rgba(238, 96, 68, 0.35)' : 'none'
             }}
           >
             {loading ? '회원가입 처리 중...' : '회원가입하기'}

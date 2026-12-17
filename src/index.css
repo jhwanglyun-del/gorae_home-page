@@ -14,9 +14,9 @@
   --text-muted: #9E928A;
   --text-light: #FCFAF8;
   
-  --brand-primary: #DD6857;
-  --coral-soft: #F0694A; /* 로고, 연도, 넓은 면, 버튼. 인쇄용 C0 M60 Y60 K0보다 주홍에 가깝게 맞춘 화면색 */
-  --brand-primary-hover: #C65443;
+  --brand-primary: #EE6044;
+  --coral-soft: #EE6044; /* 로고, 연도, 넓은 면, 버튼. 인쇄용 C0 M60 Y60 K0보다 주홍에 가깝게 맞춘 화면색 */
+  --brand-primary-hover: #D24A30;
   --brand-secondary: #D97706;
   --brand-accent: #E58577;
   --brand-dark: #1E1E1E;
@@ -106,7 +106,7 @@ input, select, textarea {
 .badge-primary {
   background-color: var(--brand-light);
   color: var(--brand-primary);
-  border: 1px solid rgba(221, 104, 87, 0.2);
+  border: 1px solid rgba(238, 96, 68, 0.2);
 }
 
 .badge-gold {
@@ -158,13 +158,13 @@ input, select, textarea {
 .btn-primary {
   background-color: var(--coral-soft);
   color: #1E1E1E;
-  box-shadow: 0 4px 12px rgba(221, 104, 87, 0.18);
+  box-shadow: 0 4px 12px rgba(238, 96, 68, 0.18);
 }
 
 .btn-primary:hover {
-  background-color: #F48368;
+  background-color: #F27A62;
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(221, 104, 87, 0.4);
+  box-shadow: 0 6px 16px rgba(238, 96, 68, 0.4);
 }
 
 .btn-outline {
