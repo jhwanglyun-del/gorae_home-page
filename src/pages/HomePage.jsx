@@ -92,7 +92,7 @@ export default function HomePage() {
         <div className="container">
           <div>
             <h2>고집을<br />알아봐 주셨습니다</h2>
-            <img src="/images/awards_wall.webp" width="1027" height="712" loading="lazy" alt="오창본점 벽에 걸린 고객 우수브랜드 외식업 대상 1위 인증서와 대한민국 한식대가 인증서" />
+            <img src="/images/awards_wall.webp" width="1400" height="782" loading="lazy" alt="오창본점 벽에 걸린 고객 우수브랜드 외식업 대상 1위 인증서, 대한민국 한식대가 인증서, 한돈인증점 인증패" />
           </div>
           <ol>
             {AWARDS.map((item) => (
