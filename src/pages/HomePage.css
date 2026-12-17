@@ -79,6 +79,7 @@
 .home .franchise { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
 .home .stores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; margin: 2.5rem 0 4.5rem; }
 .home .stores li { padding: 1.1rem 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+.home .stores li:first-child { grid-column: 1 / -1; }
 .home .stores strong { font-size: 1.25rem; }
 .home .stores span { color: var(--soft); font-size: 1rem; }
 .home .contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem 2rem; padding: 2rem 0; border-top: 2px solid var(--black); }
