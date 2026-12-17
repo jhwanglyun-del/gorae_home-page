@@ -49,8 +49,10 @@
 .home .history li p { color: var(--soft); margin-top: 0.3rem; }
 
 .home .awards { background: #F3EBE4; }
-.home .awards .container { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr); }
-.home .awards img { width: 100%; height: auto; margin-top: 2rem; border-radius: 4px; }
+.home .awards .container { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+.home .awards img { width: 100%; height: auto; border-radius: 4px; }
+.home .awards ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 4rem; margin-top: 0.75rem; }
+.home .awards li { grid-template-columns: 6rem minmax(0, 1fr); padding-bottom: 0; }
 
 .home .menu { background: #fff; padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
 .home .tabs { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 1.5rem 0 2.5rem; border-bottom: 1px solid var(--line); }
@@ -105,6 +107,7 @@
   .home .ham-main img { min-height: 0; aspect-ratio: 5 / 4; }
   .home .ham-copy { padding: 2rem 1.5rem 3rem; }
   .home .principles { padding-block: 1rem 4rem; }
+  .home .awards ol { grid-template-columns: minmax(0, 1fr); }
   .home .history li { grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; }
   .home .year { font-size: 1.625rem; line-height: 1.2; }
   .home .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -1.5rem; padding-inline: 1.5rem; }

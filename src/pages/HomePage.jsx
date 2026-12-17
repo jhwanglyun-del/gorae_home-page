@@ -90,10 +90,8 @@ export default function HomePage() {
 
       <section id="awards" className="history awards">
         <div className="container">
-          <div>
-            <h2>고집을<br />알아봐 주셨습니다</h2>
-            <img src="/images/awards_wall.webp" width="1400" height="782" loading="lazy" alt="오창본점 벽에 걸린 고객 우수브랜드 외식업 대상 1위 인증서, 대한민국 한식대가 인증서, 한돈인증점 인증패" />
-          </div>
+          <h2>고집을 알아봐 주셨습니다</h2>
+          <img src="/images/awards_entrance.webp" width="1800" height="1119" loading="lazy" alt="오창본점 현관에 걸린 대한민국 신지식인 현판, 한식대가 인증서와 메달, 최우수상 상장" />
           <ol>
             {AWARDS.map((item) => (
               <li key={item.title}>
