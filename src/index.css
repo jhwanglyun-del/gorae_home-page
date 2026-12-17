@@ -15,7 +15,7 @@
   --text-light: #FCFAF8;
   
   --brand-primary: #DD6857;
-  --coral-soft: #F09C8E; /* 넓은 면과 버튼에 쓰는 연한 코랄 */
+  --coral-soft: #EB8F80; /* 넓은 면과 버튼에 쓰는 연한 코랄 */
   --brand-primary-hover: #C65443;
   --brand-secondary: #D97706;
   --brand-accent: #E58577;
@@ -162,7 +162,7 @@ input, select, textarea {
 }
 
 .btn-primary:hover {
-  background-color: #F4AFA3;
+  background-color: #F0A092;
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(221, 104, 87, 0.4);
 }
