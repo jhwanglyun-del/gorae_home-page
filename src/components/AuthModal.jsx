@@ -119,8 +119,8 @@ export default function AuthModal({ isOpen, onClose, onNavigate, initialTab = 'l
           justifyContent: 'space-between'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <div style={{ width: '38px', height: '38px', backgroundColor: '#FFFFFF', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2px' }}>
-              <img src="/images/logo.png" alt="로고" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+            <div style={{ width: '46px', flexShrink: 0 }}>
+              <img src="/images/logo_small.webp" alt="로고" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
             </div>
 
 

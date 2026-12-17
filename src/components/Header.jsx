@@ -1,221 +1,73 @@
 import React, { useState } from 'react';
-import { UserCheck, Menu as MenuIcon, X, LogIn, LogOut, ChevronRight, Calendar } from 'lucide-react';
-
+import { Menu as MenuIcon, X } from 'lucide-react';
+import { BRAND_INFO } from '../data/mockData';
 
 const NAV_LINKS = [
-  { label: '브랜드 소개', href: '#story' },
-  { label: '대표 메뉴', href: '#menu' },
-  { label: '매장 & 예약', href: '#store' },
-  { label: '고객 후기', href: '#reviews' },
+  { label: '이야기', href: '#story' },
+  { label: '수제햄', href: '#ham' },
+  { label: '연혁', href: '#history' },
+  { label: '메뉴', href: '#menu' },
+  { label: '오시는 길', href: '#store' },
+  { label: '매장·가맹', href: '#franchise' },
 ];
 
 export default function Header({ currentPath, user, onNavigate, onOpenAuth, onSignOut }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const navLinks = NAV_LINKS;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const isSubPage = currentPath === '/admin' || currentPath === '/signup';
 
-
-  const handleNavClick = (href) => {
-    setMobileMenuOpen(false);
-    if (currentPath !== '/') {
-      onNavigate('/');
-      setTimeout(() => {
-        const el = document.querySelector(href);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    } else {
-      const el = document.querySelector(href);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
+  const goToSection = (event, href) => {
+    setMenuOpen(false);
+    if (!isSubPage) return;
+    event.preventDefault();
+    onNavigate('/');
+    setTimeout(() => document.querySelector(href)?.scrollIntoView(), 100);
   };
 
   const userName = user?.user_metadata?.full_name || user?.email?.split('@')[0] || '회원';
+  const account = user ? (
+    <>
+      <span className="user-name">{userName} 님</span>
+      <button type="button" className="text-button" onClick={onSignOut}>로그아웃</button>
+    </>
+  ) : (
+    <button type="button" className="text-button" onClick={() => { setMenuOpen(false); onOpenAuth('login'); }}>로그인</button>
+  );
 
   return (
-    <header style={{
-      position: 'sticky',
-      top: 0,
-      zIndex: 100,
-      backgroundColor: 'rgba(250, 246, 240, 0.96)',
-      backdropFilter: 'blur(10px)',
-      borderBottom: '1px solid var(--border-light)',
-      boxShadow: 'var(--shadow-sm)'
-    }}>
-      <div className="container" style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        height: '76px'
-      }}>
-        {/* Brand Logo */}
-        <div 
-          onClick={() => {
-            setMobileMenuOpen(false);
-            onNavigate('/');
-          }} 
-          style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.6rem' }}
-        >
-          <div style={{
-            width: '52px',
-            height: '52px',
-            borderRadius: '14px',
-            backgroundColor: '#FFFFFF',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '3px',
-            boxShadow: '0 4px 12px rgba(255, 88, 93, 0.25)',
-            border: '1px solid rgba(255, 88, 93, 0.2)'
-          }}>
-            <img src="/images/logo.png" alt="수제햄 고래부대찌개 로고" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-          </div>
+    <header className="site-header">
+      <div className="container site-header-row">
+        <a className="site-brand" href="/" onClick={(event) => { event.preventDefault(); setMenuOpen(false); onNavigate('/'); }}>
+          <img src="/images/logo_lockup.webp" alt="고래부대찌개 프리미엄 수제햄, SINCE 2011" width="1012" height="235" />
+        </a>
 
-          <div>
-            <div style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--brand-dark)', letterSpacing: '-0.5px' }}>
-              수제햄 고래부대찌개
+        {currentPath === '/admin' ? (
+          <button type="button" className="text-button" onClick={() => onNavigate('/')}>홈으로</button>
+        ) : (
+          <>
+            <nav className="desktop-nav" aria-label="주요 메뉴">
+              {NAV_LINKS.map((link) => (
+                <a key={link.href} href={link.href} onClick={(event) => goToSection(event, link.href)}>{link.label}</a>
+              ))}
+            </nav>
+            <div className="desktop-account">
+              {account}
+              <a className="header-reserve" href={BRAND_INFO.reservationUrl} target="_blank" rel="noopener noreferrer">예약하기</a>
             </div>
-            <div style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--brand-primary)', marginTop: '-2px' }}>
-              Handmade Ham & Soup
-            </div>
-          </div>
-        </div>
-
-        {/* Desktop Nav Links */}
-        {currentPath === '/' && (
-          <nav style={{ display: 'flex', gap: '2rem' }} className="desktop-nav">
-            {navLinks.map((link, idx) => (
-              <button
-                key={idx}
-                onClick={() => handleNavClick(link.href)}
-                style={{
-                  fontSize: '0.95rem',
-                  fontWeight: 600,
-                  color: 'var(--text-primary)',
-                  transition: 'color 0.2s'
-                }}
-                onMouseOver={(e) => e.target.style.color = 'var(--brand-primary)'}
-                onMouseOut={(e) => e.target.style.color = 'var(--text-primary)'}
-              >
-                {link.label}
-              </button>
-            ))}
-          </nav>
+            <button type="button" className="mobile-menu-btn" aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+              {menuOpen ? <X size={28} /> : <MenuIcon size={28} />}
+            </button>
+          </>
         )}
-
-        {/* Action Buttons */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          {/* User Auth State (Logged In vs Logged Out) */}
-          {user ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              {/* Logged in User Identity Badge */}
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                backgroundColor: 'var(--brand-light)',
-                color: 'var(--brand-primary)',
-                padding: '0.4rem 0.85rem',
-                borderRadius: '20px',
-                fontSize: '0.85rem',
-                fontWeight: 700,
-                border: '1px solid #F3D5CC'
-              }}>
-                <UserCheck size={16} />
-                <span>{userName} 님</span>
-              </div>
-
-              {/* Logout Button */}
-              <button
-                onClick={onSignOut}
-                className="btn btn-outline"
-                style={{
-                  padding: '0.45rem 0.85rem',
-                  fontSize: '0.85rem',
-                  borderRadius: '20px',
-                  color: '#DC2626',
-                  borderColor: '#FCA5A5',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.35rem'
-                }}
-              >
-                <LogOut size={15} />
-                <span>로그아웃</span>
-              </button>
-            </div>
-          ) : (
-            <button
-              onClick={() => onOpenAuth('login')}
-              className="btn btn-outline"
-              style={{
-                padding: '0.5rem 1rem',
-                fontSize: '0.85rem',
-                borderRadius: '20px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.35rem'
-              }}
-            >
-              <LogIn size={15} />
-              <span>로그인 / 회원가입</span>
-            </button>
-          )}
-
-          {/* Admin Page Link Button - only show back button when already on /admin */}
-          {currentPath === '/admin' && (
-            <button
-              onClick={() => onNavigate('/')}
-              className="btn btn-primary"
-              style={{
-                padding: '0.5rem 1.1rem',
-                fontSize: '0.85rem',
-                borderRadius: '20px'
-              }}
-            >
-              홈으로
-            </button>
-          )}
-
-          {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="mobile-menu-btn"
-            aria-label="메뉴 열기/닫기"
-          >
-            {mobileMenuOpen ? <X size={26} color="var(--brand-dark)" /> : <MenuIcon size={26} color="var(--brand-dark)" />}
-          </button>
-        </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
-      {mobileMenuOpen && (
-        <div className="mobile-nav-dropdown">
-          {navLinks.map((link, idx) => (
-            <button
-              key={idx}
-              className="mobile-nav-link"
-              onClick={() => handleNavClick(link.href)}
-            >
-              <span>{link.label}</span>
-              <ChevronRight size={18} color="var(--text-muted)" />
-            </button>
+      {menuOpen && (
+        <nav className="mobile-nav-dropdown" aria-label="주요 메뉴">
+          {NAV_LINKS.map((link) => (
+            <a key={link.href} className="mobile-nav-link" href={link.href} onClick={(event) => goToSection(event, link.href)}>{link.label}</a>
           ))}
-          
-          <div style={{ paddingTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleNavClick('#reserve-form');
-              }}
-              className="btn btn-primary"
-              style={{ width: '100%', padding: '0.75rem', fontSize: '0.95rem' }}
-            >
-              <Calendar size={18} />
-              <span>테이블 간편 예약하기</span>
-            </button>
-          </div>
-        </div>
+          <div className="mobile-account">{account}</div>
+        </nav>
       )}
     </header>
   );
 }
-

@@ -131,7 +131,7 @@ export default function SignupPage({ onNavigate, onOpenAuth }) {
       if (friendlyError.includes('User already registered') || friendlyError.includes('already exists')) {
         friendlyError = '이미 가입되어 있는 이메일 주소입니다. 로그인 링크를 눌러 로그인해 주세요!';
       } else if (friendlyError.includes('rate limit') || friendlyError.includes('rate_limit')) {
-        friendlyError = '이메일 발송 제한을 초과했습니다. 설정을 즉시 이메일 자동 승인(Auto-confirm) 모드로 변경하였으니, [회원가입하기] 버튼을 다시 눌러주세요!';
+        friendlyError = '가입 요청이 많아 잠시 멈췄습니다. 몇 분 뒤에 다시 눌러 주세요.';
       }
 
       setErrorMsg(friendlyError);
@@ -186,19 +186,8 @@ export default function SignupPage({ onNavigate, onOpenAuth }) {
           </button>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{
-              width: '58px',
-              height: '58px',
-              borderRadius: '14px',
-              backgroundColor: '#FFFFFF',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '3px',
-              boxShadow: '0 4px 14px rgba(255, 88, 93, 0.3)',
-              border: '1px solid rgba(255, 88, 93, 0.2)'
-            }}>
-              <img src="/images/logo.png" alt="로고" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+            <div style={{ width: '46px', flexShrink: 0 }}>
+              <img src="/images/logo_small.webp" alt="로고" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
             </div>
 
 
@@ -207,7 +196,7 @@ export default function SignupPage({ onNavigate, onOpenAuth }) {
                 회원가입
               </h2>
               <p style={{ fontSize: '0.85rem', opacity: 0.85, marginTop: '2px' }}>
-                수제햄 고래부대찌개의 특별한 멤버십 혜택을 누려보세요.
+                수제햄 고래부대찌개 회원으로 가입합니다.
               </p>
             </div>
           </div>
@@ -591,14 +580,14 @@ export default function SignupPage({ onNavigate, onOpenAuth }) {
               width: '100%',
               padding: '0.95rem',
               borderRadius: '12px',
-              backgroundColor: isFormValid ? 'var(--brand-primary)' : 'var(--border-medium)',
-              color: '#FFFFFF',
+              backgroundColor: isFormValid ? 'var(--coral-soft)' : 'var(--border-medium)',
+              color: '#1E1E1E',
               fontSize: '1rem',
               fontWeight: 700,
               marginTop: '0.5rem',
               cursor: isFormValid && !loading ? 'pointer' : 'not-allowed',
               transition: 'all 0.2s',
-              boxShadow: isFormValid ? '0 4px 14px rgba(255, 88, 93, 0.35)' : 'none'
+              boxShadow: isFormValid ? '0 4px 14px rgba(238, 96, 68, 0.35)' : 'none'
             }}
           >
             {loading ? '회원가입 처리 중...' : '회원가입하기'}

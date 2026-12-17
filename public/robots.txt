@@ -1,9 +1,11 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /signup
 
-User-agent: Yeti
+User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin
+Disallow: /signup
 
 Sitemap: https://gorae-home-page.vercel.app/sitemap.xml
