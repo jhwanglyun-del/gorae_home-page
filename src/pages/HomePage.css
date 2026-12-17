@@ -47,6 +47,10 @@
 .home .year { font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--coral); font-variant-numeric: tabular-nums; }
 .home .history li p { color: var(--soft); margin-top: 0.3rem; }
 
+.home .awards { background: #F3EBE4; }
+.home .awards .container { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr); }
+.home .awards img { width: 100%; height: auto; margin-top: 2rem; border-radius: 4px; }
+
 .home .menu { background: #fff; padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
 .home .tabs { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 1.5rem 0 2.5rem; border-bottom: 1px solid var(--line); }
 .home .tabs button { flex: none; min-height: 48px; font-size: 1.0625rem; font-weight: 600; color: var(--soft); border-bottom: 3px solid transparent; margin-bottom: -1px; }
@@ -95,7 +99,7 @@
   .home .hero h1 { font-size: clamp(2.125rem, 10.4vw, 3.5rem); }
   .home .hero p { font-size: 1.0625rem; margin-top: 1rem; }
   .home .actions { margin-top: 1.5rem; }
-  .home .letter, .home .history .container, .home .ham-main, .home .principles, .home .visit-grid, .home .order-notes { grid-template-columns: minmax(0, 1fr); }
+  .home .letter, .home .history .container, .home .awards .container, .home .ham-main, .home .principles, .home .visit-grid, .home .order-notes { grid-template-columns: minmax(0, 1fr); }
   .home .letter p { font-size: 1.0625rem; }
   .home .ham-main img { min-height: 0; aspect-ratio: 5 / 4; }
   .home .ham-copy { padding: 2rem 1.5rem 3rem; }

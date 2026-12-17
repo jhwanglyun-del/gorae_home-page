@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { BRAND_INFO, MENU_ITEMS, SIGNATURE_MENU_IDS } from '../data/mockData';
-import { STORY, HISTORY, HOW_TO_EAT, STORES } from '../data/brandStory';
+import { STORY, HISTORY, AWARDS, HOW_TO_EAT, STORES } from '../data/brandStory';
 import MenuDetailModal from '../components/MenuDetailModal';
 import { Calendar, MapPin, PhoneCall } from 'lucide-react';
 import './HomePage.css';
@@ -78,6 +78,23 @@ export default function HomePage() {
           <ol>
             {HISTORY.map((item) => (
               <li key={item.year}>
+                <span className="year">{item.year}</span>
+                <div><h3>{item.title}</h3><p>{item.text}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="awards" className="history awards">
+        <div className="container">
+          <div>
+            <h2>고집을<br />알아봐 주셨습니다</h2>
+            <img src="/images/awards_wall.webp" width="1027" height="712" loading="lazy" alt="오창본점 벽에 걸린 고객 우수브랜드 외식업 대상 1위 인증서와 대한민국 한식대가 인증서" />
+          </div>
+          <ol>
+            {AWARDS.map((item) => (
+              <li key={item.title}>
                 <span className="year">{item.year}</span>
                 <div><h3>{item.title}</h3><p>{item.text}</p></div>
               </li>
