@@ -120,7 +120,7 @@ export const MENU_ITEMS = [
     servingSize: "(1인분)",
     isPopular: true,
     badgeText: "인기 히트",
-    desc: "귀한 동충하초가 듬뿍! 부대찌개를 완벽한 보양식으로 끌어올린 명품 찌개입니다.",
+    desc: "동충하초를 듬뿍 올린 꽃부대찌개입니다. 버섯 향이 국물에 깊게 배어듭니다.",
     image: "/images/dongchunghacho_budaejjigae.webp",
     spicyLevel: 2,
     ingredients: ["귀한 동충하초", "수제 꽃햄", "수제비햄", "상황버섯 육수"]
@@ -132,7 +132,7 @@ export const MENU_ITEMS = [
     price: 15000,
     servingSize: "(1인분)",
     isPopular: false,
-    desc: "숙성 흑마늘이 품은 깊고 진한 국물! 지친 몸에 활력을 채워주는 든든한 보양 별미입니다.",
+    desc: "숙성 흑마늘을 넣어 국물이 깊고 진합니다. 흑마늘의 은은한 단맛을 느껴 보세요.",
     image: "/images/black_garlic_budaejjigae.webp",
     spicyLevel: 2,
     ingredients: ["숙성 흑마늘", "수제 꽃햄", "국산 돈육 소세지", "버섯 특제육수"]
@@ -196,7 +196,7 @@ export const MENU_ITEMS = [
     servingSize: "(4인분/고기1KG)",
     isPopular: true,
     badgeText: "인기 히트",
-    desc: "밥별도/ 산더미 소불고기와 진한 보양육수가 어우러진 고래만의 특별한 꽃소불고기",
+    desc: "산더미처럼 쌓은 소불고기와 진한 육수가 어우러진 고래만의 꽃소불고기입니다. 공깃밥은 별도입니다.",
     image: "/images/flower_bulgogi.webp",
     spicyLevel: 1,
     ingredients: ["산더미 소불고기(1,000g)", "수제 꽃햄", "신선 숙주·파채", "상황버섯 육수"]
@@ -208,7 +208,7 @@ export const MENU_ITEMS = [
     price: 45000,
     servingSize: "(3인분/고기700g)",
     isPopular: false,
-    desc: "밥별도/ 산더미 소불고기와 진한 보양육수가 어우러진 고래만의 특별한 꽃소불고기",
+    desc: "산더미처럼 쌓은 소불고기와 진한 육수가 어우러진 고래만의 꽃소불고기입니다. 공깃밥은 별도입니다.",
     image: "/images/flower_bulgogi.webp",
     spicyLevel: 1,
     ingredients: ["산더미 소불고기(700g)", "수제 꽃햄", "신선 숙주·파채", "상황버섯 육수"]
@@ -220,7 +220,7 @@ export const MENU_ITEMS = [
     price: 35000,
     servingSize: "(2인분/고기500g)",
     isPopular: false,
-    desc: "밥별도/ 산더미 소불고기와 진한 보양육수가 어우러진 고래만의 특별한 꽃소불고기",
+    desc: "산더미처럼 쌓은 소불고기와 진한 육수가 어우러진 고래만의 꽃소불고기입니다. 공깃밥은 별도입니다.",
     image: "/images/flower_bulgogi.webp",
     spicyLevel: 1,
     ingredients: ["산더미 소불고기(500g)", "수제 꽃햄", "신선 숙주·파채", "상황버섯 육수"]
@@ -296,7 +296,7 @@ export const MENU_ITEMS = [
     name: "고래보양 버섯모듬사리",
     category: "추가 사리",
     price: 10000,
-    desc: "동충하초와 삼색은이버섯, 표고·느타리를 담은 고래만의 보양 버섯 사리",
+    desc: "동충하초와 삼색은이버섯, 표고·느타리를 한 접시에 담은 버섯 사리입니다.",
     image: "/images/sari_mushroom_assorted.webp",
     spicyLevel: 0,
     ingredients: ["동충하초", "삼색은이버섯", "표고버섯", "느타리버섯"]
@@ -306,7 +306,7 @@ export const MENU_ITEMS = [
     name: "귀한 동충하초 사리",
     category: "추가 사리",
     price: 10000,
-    desc: "부대찌개를 완벽한 보양식으로 업그레이드! 건강과 깊은 맛을 동시에 챙기는 귀한 버섯입니다.",
+    desc: "부대찌개에 넣으면 국물에 버섯 향이 깊게 배어듭니다. 쫄깃하게 씹는 맛도 좋습니다.",
     image: "/images/sari_dongchunghacho.webp",
     spicyLevel: 0,
     ingredients: ["귀한 동충하초"]

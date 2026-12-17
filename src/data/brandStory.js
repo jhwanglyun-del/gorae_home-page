@@ -27,10 +27,11 @@ export const HOW_TO_EAT = [
   { title: '라면사리는 나중에', text: '반쯤 드셨을 때 육수를 더 달라고 하시고, 라면사리를 넣어 끓여 드세요.' },
 ];
 
+// mapUrl을 넣으면 매장 이름 옆에 '길찾기'가 나옵니다.
 export const STORES = [
-  { name: '오창본점', area: '청주 오창읍' },
-  { name: '동남지구점', area: '청주, 직영점' },
-  { name: '옥산점', area: '청주 옥산' },
+  { name: '오창본점', area: '충북 청주시 청원구 오창읍 중심상업2로 13', mapUrl: 'https://naver.me/FNmGfZuO' },
+  { name: '동남지구점', area: '충북 청주시 중고개로141번길 10-6 (직영점)', mapUrl: 'https://naver.me/xQoDnQds' },
+  { name: '옥산점', area: '충북 청주시 흥덕구 옥산면 청주역로 668-1', mapUrl: 'https://map.naver.com/p/search/' + encodeURIComponent('충북 청주시 흥덕구 옥산면 청주역로 668-1') },
   { name: '오송점', area: '청주 오송' },
   { name: '세종청사점', area: '세종' },
   { name: '병천점', area: '천안 병천' },

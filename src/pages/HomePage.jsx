@@ -153,7 +153,13 @@ export default function HomePage() {
         <div className="container">
           <h2>같은 햄으로 끓이는<br />고래부대찌개 매장</h2>
           <ul className="stores">
-            {STORES.map((store) => <li key={store.name}><strong>{store.name}</strong><span>{store.area}</span></li>)}
+            {STORES.map((store) => (
+              <li key={store.name}>
+                <strong>{store.name}</strong>
+                {store.mapUrl && <a href={store.mapUrl} aria-label={`${store.name} 길찾기`} {...external}>길찾기</a>}
+                <span>{store.area}</span>
+              </li>
+            ))}
           </ul>
           <div className="contact">
             <div>
