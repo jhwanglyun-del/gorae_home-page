@@ -26,6 +26,7 @@
 .home .question h2 { padding: clamp(4rem, 10vw, 8rem) 0; font-size: clamp(2.5rem, 8.4vw, 6.75rem); line-height: 1.14; white-space: pre-line; letter-spacing: -0.05em; text-indent: -0.42em; padding-left: 0.42em; }
 .home .letter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2rem 4rem; padding-block: clamp(4rem, 8vw, 7rem); }
 .home .letter h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.home .owner img { display: block; width: 100%; height: auto; margin-top: 2rem; border-radius: 4px; }
 .home .letter p { max-width: 36em; font-size: 1.125rem; line-height: 1.9; margin-bottom: 1.4em; }
 .home .letter .sign { font-weight: 700; margin: 2.2em 0 0; }
 

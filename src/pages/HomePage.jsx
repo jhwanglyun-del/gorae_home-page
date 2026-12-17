@@ -39,7 +39,10 @@ export default function HomePage() {
           <div className="container"><h2>{STORY.question}</h2></div>
         </div>
         <div className="container letter">
-          <h3>한 손님의 질문에서 수제햄이 시작됐습니다</h3>
+          <div className="owner">
+            <h3>한 손님의 질문에서 수제햄이 시작됐습니다</h3>
+            <img src="/images/owner.webp" width="1000" height="1615" loading="lazy" alt="한식대가 조리복을 입은 수제햄 고래부대찌개 대표 조황륜" />
+          </div>
           <div>
             {STORY.paragraphs.map((text) => <p key={text}>{text}</p>)}
             <p className="sign">{STORY.sign}</p>
