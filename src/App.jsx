@@ -58,7 +58,7 @@ export default function App() {
   const navigateTo = (path) => {
     window.history.pushState({}, '', path);
     setCurrentPath(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   };
 
   const handleOpenAuth = (tab = 'login') => {
@@ -94,7 +94,7 @@ export default function App() {
           ) : currentPath === '/signup' ? (
             <SignupPage onNavigate={navigateTo} onOpenAuth={handleOpenAuth} />
           ) : (
-            <HomePage onOpenAuth={handleOpenAuth} />
+            <HomePage />
           )}
         </Suspense>
       </div>

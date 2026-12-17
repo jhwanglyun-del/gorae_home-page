@@ -2,22 +2,21 @@
 
 export const BRAND_INFO = {
   name: "수제햄 고래부대찌개",
-  tagline: "100% 무방부제 국산 돼지고기로 직접 만드는 명품 부대찌개",
+  tagline: "내 딸에게 먹이고 싶은 햄, 그래서 직접 만들었습니다",
+  reservationUrl: "https://naver.me/F9nsgyAR",
   naverPlaceUrl: "https://naver.me/FNmGfZuO",
   smartStoreUrl: "https://naver.me/GII2q8lx",
   phone: "0507-1496-0148",
-
-  address: "충북 청주시 청원구 오창읍 중심상업2로 13 (수제햄 고래부대찌개 오창본점)",
+  franchisePhone: "010-6406-5830",
+  address: "충북 청주시 청원구 오창읍 중심상업2로 13",
   businessHours: "매일 10:30 ~ 21:20",
   breakTime: "16:00 ~ 17:00",
-
-
-  features: [
-    { title: "100% 무방부제 국산 수제햄", desc: "3무 1저의 고집을 지킵니다. 무방부제 무색소 무전분 저염식을 고집하며 국내산 한돈 100%로 고집스럽게 만듭니다." },
-    { title: "상황버섯 & 표고버섯 육수", desc: "상황버섯과 표고버섯을 넣고 우려낸 깊고 깔끔한 육수의 감칠맛이 조화를 이룹니다." },
-    { title: "고래급 푸짐함과 정성", desc: "넉넉한 수제햄 양과 아낌없는 사리 서비스로 고객 한 분 한 분을 대접합니다." }
-  ]
+  lastOrder: "20:20",
+  holidays: "연중무휴 (설날·추석에 각 2일 쉽니다)"
 };
+
+// 첫 화면에 보여 줄 대표 메뉴 (MENU_ITEMS의 id 순서)
+export const SIGNATURE_MENU_IDS = [1, 205, 103, 203, 4, 3];
 
 export const MENU_ITEMS = [
   // 1. 추천 세트 (고래의 추천/한상/나눔상/동행상)
@@ -30,9 +29,9 @@ export const MENU_ITEMS = [
     isPopular: true,
     badgeText: "인기 히트",
     desc: "고래의 최고급 전골과 수제 떡갈비를 한 번에! 4인 모임에 가장 푸짐하고 완벽한 프리미엄 한상입니다. (소고기햄이 우러난 진한 국물과 단짠 떡갈비의 조화가 미쳤습니다!)",
-    image: "/images/jeongalbi_hansang_4p.jpg",
+    image: "/images/jeongalbi_hansang_4p.webp",
     spicyLevel: 2,
-    ingredients: ["소고기햄 대왕전골 3인", "수제 떡갈비스테이크 2개", "상황·표고 육수", "라면사리·밥 무한"]
+    ingredients: ["소고기햄 대왕전골 3인", "수제 떡갈비스테이크 2개", "상황버섯 육수", "라면사리·밥 무한"]
   },
   {
     id: 102,
@@ -43,7 +42,7 @@ export const MENU_ITEMS = [
     isPopular: true,
     badgeText: "인기 히트",
     desc: "3인 방문 시 단골 주문 1위! 화려한 꽃부대찌개에 수제 떡갈비와 별미 계란후라이까지 더한 가성비 끝판왕 세트입니다.",
-    image: "/images/nanumsang_3p.jpg",
+    image: "/images/nanumsang_3p.webp",
     spicyLevel: 2,
     ingredients: ["고래정통 꽃부대찌개 3인", "수제 떡갈비스테이크 1개", "계란후라이 2개", "라면사리·밥 무한"]
   },
@@ -56,7 +55,7 @@ export const MENU_ITEMS = [
     isPopular: true,
     badgeText: "인기 히트",
     desc: "2인 테이블 단골 주문 1위! 고래의 시그니처 정통꽃부대찌개와 육즙 가득 수제 떡갈비를 완벽한 밸런스로 즐겨보세요.",
-    image: "/images/flower_tteokgalbi_set_new.jpg",
+    image: "/images/flower_tteokgalbi_set_new.webp",
     spicyLevel: 2,
     ingredients: ["고래정통 꽃부대찌개 2인", "수제 떡갈비스테이크 1개", "라면사리·밥 무한"]
   },
@@ -68,7 +67,7 @@ export const MENU_ITEMS = [
     servingSize: "(4인분)",
     isPopular: false,
     desc: "4인 테이블 단골 주문 1위! 화려한 시그니처 정통꽃부대찌개와 수제 떡갈비의 환상적인 궁합을 즐겨보세요.",
-    image: "/images/flower_hansang_4p.jpg",
+    image: "/images/flower_hansang_4p.webp",
     spicyLevel: 2,
     ingredients: ["고래정통 꽃부대찌개 4인", "수제 떡갈비스테이크 2개", "라면사리·밥 무한"]
   },
@@ -81,7 +80,7 @@ export const MENU_ITEMS = [
     isPopular: true,
     badgeText: "인기 히트",
     desc: "진한 소고기햄 대왕꽃전골 2인에 수제 떡갈비스테이크 2개를 더해 3인이 든든하게! 고기 풍미를 꼭 잡은 프리미엄 세트입니다.",
-    image: "/images/jeongalbi_nanumsang_3p.png",
+    image: "/images/jeongalbi_nanumsang_3p.webp",
     spicyLevel: 2,
     ingredients: ["소고기햄 대왕꽃전골 2인", "수제 떡갈비스테이크 2개", "라면사리·밥 무한"]
   },
@@ -93,7 +92,7 @@ export const MENU_ITEMS = [
     servingSize: "(2인분)",
     isPopular: false,
     desc: "최고급 소고기햄 대왕꽃전골 2인에 육즙 가득 수제 떡갈비까지! 두 분이서 오붓하고 특별하게 즐기는 2인 세트입니다.",
-    image: "/images/jeongalbi_donghaeng_2p.png",
+    image: "/images/jeongalbi_donghaeng_2p.webp",
     spicyLevel: 2,
     ingredients: ["소고기햄 대왕꽃전골 2인", "수제 떡갈비스테이크 1개", "라면사리·밥 무한"]
   },
@@ -108,7 +107,8 @@ export const MENU_ITEMS = [
     isPopular: true,
     badgeText: "베스트 대표메뉴",
     desc: "처음 오셨다면 무조건 이거! 단골들이 항상 찾는 고래의 진짜 기본(시그니처)입니다.",
-    image: "/images/gorae_signature_flower.png",
+    image: "/images/gorae_signature_flower.webp",
+    imagePosition: "50% 4%",
     spicyLevel: 2,
     ingredients: ["수제 꽃햄", "수제 수제비햄", "국산 돈육 소세지", "특제 다대기", "버섯 특제육수", "치즈"]
   },
@@ -121,9 +121,9 @@ export const MENU_ITEMS = [
     isPopular: true,
     badgeText: "인기 히트",
     desc: "귀한 동충하초가 듬뿍! 부대찌개를 완벽한 보양식으로 끌어올린 명품 찌개입니다.",
-    image: "/images/dongchunghacho_budaejjigae.png",
+    image: "/images/dongchunghacho_budaejjigae.webp",
     spicyLevel: 2,
-    ingredients: ["귀한 동충하초", "수제 꽃햄", "수제비햄", "상황·표고 육수"]
+    ingredients: ["귀한 동충하초", "수제 꽃햄", "수제비햄", "상황버섯 육수"]
   },
   {
     id: 202,
@@ -133,7 +133,7 @@ export const MENU_ITEMS = [
     servingSize: "(1인분)",
     isPopular: false,
     desc: "숙성 흑마늘이 품은 깊고 진한 국물! 지친 몸에 활력을 채워주는 든든한 보양 별미입니다.",
-    image: "/images/black_garlic_budaejjigae.png",
+    image: "/images/black_garlic_budaejjigae.webp",
     spicyLevel: 2,
     ingredients: ["숙성 흑마늘", "수제 꽃햄", "국산 돈육 소세지", "버섯 특제육수"]
   },
@@ -145,7 +145,7 @@ export const MENU_ITEMS = [
     servingSize: "(1인분)",
     isPopular: false,
     desc: "가볍게 드시기 좋은 실속형 메뉴입니다. (풍성한 햄과 베이컨, 물만두 등 화려한 토핑을 원하시면 정통꽃부대찌개를 추천합니다!)",
-    image: "/images/gorae_budaejjigae_basic.png",
+    image: "/images/gorae_budaejjigae_basic.webp",
     spicyLevel: 2,
     ingredients: ["수제 클래식햄", "대파", "팽이버섯", "숙성 김치", "특제육수"]
   },
@@ -158,7 +158,7 @@ export const MENU_ITEMS = [
     isPopular: true,
     badgeText: "인기 히트",
     desc: "일반 햄이 아닙니다! 귀한 [소고기햄]을 빈틈없이 가득 채운 압도적인 프리미엄 전골! (가족 모임, 단체 회식에 가장 완벽하고 푸짐한 선택입니다)",
-    image: "/images/gorae_beef_daewang_jeongol.png",
+    image: "/images/gorae_beef_daewang_jeongol.webp",
     spicyLevel: 2,
     ingredients: ["귀한 소고기햄", "수제 꽃햄", "동충하초", "흑마늘", "상황버섯·표고버섯", "특제 명품육수"]
   },
@@ -170,7 +170,7 @@ export const MENU_ITEMS = [
     servingSize: "(3인분)",
     isPopular: false,
     desc: "고래가 가장 자신 있게 내놓는 편안함! 진한 육수와 소고기햄의 미친 풍미를 경험해 보세요. (3인이 고기로 배를 채울 수 있는 넉넉한 양입니다)",
-    image: "/images/gorae_beef_daewang_jeongol.png",
+    image: "/images/gorae_beef_daewang_jeongol.webp",
     spicyLevel: 2,
     ingredients: ["귀한 소고기햄", "수제 꽃햄", "동충하초", "흑마늘", "상황버섯·표고버섯"]
   },
@@ -182,7 +182,7 @@ export const MENU_ITEMS = [
     servingSize: "(2인분)",
     isPopular: false,
     desc: "수제 소고기햄을 아낌없이 듬뿍! 두 분이서 오붓하고 특별하게 즐기는 최고급 전골입니다.",
-    image: "/images/gorae_beef_daewang_jeongol.png",
+    image: "/images/gorae_beef_daewang_jeongol.webp",
     spicyLevel: 2,
     ingredients: ["귀한 소고기햄", "수제 꽃햄", "상황버섯·표고버섯", "특제 명품육수"]
   },
@@ -197,9 +197,9 @@ export const MENU_ITEMS = [
     isPopular: true,
     badgeText: "인기 히트",
     desc: "밥별도/ 산더미 소불고기와 진한 보양육수가 어우러진 고래만의 특별한 꽃소불고기",
-    image: "/images/flower_bulgogi.jpg",
+    image: "/images/flower_bulgogi.webp",
     spicyLevel: 1,
-    ingredients: ["산더미 소불고기(1,000g)", "수제 꽃햄", "신선 숙주·파채", "상황·표고 보양육수"]
+    ingredients: ["산더미 소불고기(1,000g)", "수제 꽃햄", "신선 숙주·파채", "상황버섯 육수"]
   },
   {
     id: 301,
@@ -209,9 +209,9 @@ export const MENU_ITEMS = [
     servingSize: "(3인분/고기700g)",
     isPopular: false,
     desc: "밥별도/ 산더미 소불고기와 진한 보양육수가 어우러진 고래만의 특별한 꽃소불고기",
-    image: "/images/flower_bulgogi.jpg",
+    image: "/images/flower_bulgogi.webp",
     spicyLevel: 1,
-    ingredients: ["산더미 소불고기(700g)", "수제 꽃햄", "신선 숙주·파채", "상황·표고 보양육수"]
+    ingredients: ["산더미 소불고기(700g)", "수제 꽃햄", "신선 숙주·파채", "상황버섯 육수"]
   },
   {
     id: 302,
@@ -221,9 +221,9 @@ export const MENU_ITEMS = [
     servingSize: "(2인분/고기500g)",
     isPopular: false,
     desc: "밥별도/ 산더미 소불고기와 진한 보양육수가 어우러진 고래만의 특별한 꽃소불고기",
-    image: "/images/flower_bulgogi.jpg",
+    image: "/images/flower_bulgogi.webp",
     spicyLevel: 1,
-    ingredients: ["산더미 소불고기(500g)", "수제 꽃햄", "신선 숙주·파채", "상황·표고 보양육수"]
+    ingredients: ["산더미 소불고기(500g)", "수제 꽃햄", "신선 숙주·파채", "상황버섯 육수"]
   },
 
   // 4. 포장 이벤트
@@ -236,7 +236,7 @@ export const MENU_ITEMS = [
     isPopular: true,
     badgeText: "인기 히트",
     desc: "고래부대찌개의 진한 맛을 집에서도 넉넉하게! 매장에서 드시는 맛 그대로, 집에서도 간편하게 즐기실 수 있도록 육수와 신선한 재료를 넉넉히 담았습니다.",
-    image: "/images/takeout_event_2plus1.png",
+    image: "/images/takeout_event_2plus1.webp",
     spicyLevel: 2,
     ingredients: ["꽃부대 2인분 결제 시 + 1인분 증정", "육수 2팩", "라면사리", "설명서 동봉"]
   },
@@ -251,7 +251,7 @@ export const MENU_ITEMS = [
     isPopular: true,
     badgeText: "인기 히트",
     desc: "부대찌개와 최고의 짝꿍! 남녀노소 누구나 좋아하는 1등 별미 / 100% 두툼한 국산 수제 떡갈비에 계란후라이와 특제 데리야끼 소스를 얹었습니다.",
-    image: "/images/tteokgalbi.jpg",
+    image: "/images/tteokgalbi.webp",
     spicyLevel: 0,
     ingredients: ["100% 국산 수제 떡갈비", "계란후라이", "그릴 파프리카", "특제 데리야끼 소스"]
   },
@@ -263,7 +263,7 @@ export const MENU_ITEMS = [
     servingSize: "(1인분)",
     isPopular: false,
     desc: "고래가 직접 만든 수제 소시지를 노릇하게 구워낸 프리미엄 사이드 메뉴입니다. 겉은 바삭하고 속은 촉촉한 그릴부어스트에 머스터드의 산뜻한 풍미를 더해 부대찌개와 함께 곁들이기 좋은 고래더담음 별미입니다.",
-    image: "/images/grill_bratwurst.png",
+    image: "/images/grill_bratwurst.webp",
     spicyLevel: 0,
     ingredients: ["수제 그릴부어스트 소세지", "특제 머스터드 소스", "로즈마리 가니쉬"]
   },
@@ -275,7 +275,7 @@ export const MENU_ITEMS = [
     servingSize: "(어린이용)",
     isPopular: false,
     desc: "아이들이 가장 좋아해요! 매운 부대찌개를 못 먹는 우리 아이들을 위한 든든한 한 끼! (김가루에 쓱쓱 비벼주세요)",
-    image: "/images/kids_meal_set.png",
+    image: "/images/kids_meal_set.webp",
     spicyLevel: 0,
     ingredients: ["계란후라이", "바삭 김가루", "고소한 흰쌀밥"]
   },
@@ -287,7 +287,7 @@ export const MENU_ITEMS = [
     category: "추가 사리",
     price: 12000,
     desc: "일반 햄과는 차원이 다른 극강의 고기 풍미! 국물의 품격을 완전히 바꿔놓는 최고급 사리입니다.",
-    image: "/images/sari_beef_ham.png",
+    image: "/images/sari_beef_ham.webp",
     spicyLevel: 0,
     ingredients: ["프리미엄 소고기햄"]
   },
@@ -297,7 +297,7 @@ export const MENU_ITEMS = [
     category: "추가 사리",
     price: 10000,
     desc: "동충하초와 삼색은이버섯, 표고·느타리를 담은 고래만의 보양 버섯 사리",
-    image: "/images/sari_mushroom_assorted.png",
+    image: "/images/sari_mushroom_assorted.webp",
     spicyLevel: 0,
     ingredients: ["동충하초", "삼색은이버섯", "표고버섯", "느타리버섯"]
   },
@@ -307,7 +307,7 @@ export const MENU_ITEMS = [
     category: "추가 사리",
     price: 10000,
     desc: "부대찌개를 완벽한 보양식으로 업그레이드! 건강과 깊은 맛을 동시에 챙기는 귀한 버섯입니다.",
-    image: "/images/sari_dongchunghacho.jpg",
+    image: "/images/sari_dongchunghacho.webp",
     spicyLevel: 0,
     ingredients: ["귀한 동충하초"]
   },
@@ -317,7 +317,7 @@ export const MENU_ITEMS = [
     category: "추가 사리",
     price: 8000,
     desc: "고기 러버들을 위한 탁월한 선택! 진하고 깊은 고기 육수의 끝판왕을 원 없이 즐겨보세요.",
-    image: "/images/sari_assorted.png",
+    image: "/images/sari_assorted.webp",
     spicyLevel: 0,
     ingredients: ["수제 햄", "수제 소시지"]
   },
@@ -327,7 +327,7 @@ export const MENU_ITEMS = [
     category: "추가 사리",
     price: 7000,
     desc: "고래부대의 진짜 매력! 예쁜 비주얼은 물론 국물에 녹아든 베이컨의 깊은 감칠맛이 일품입니다.",
-    image: "/images/sari_bacon.png",
+    image: "/images/sari_bacon.webp",
     spicyLevel: 0,
     ingredients: ["프리미엄 꽃베이컨"]
   },
@@ -337,7 +337,7 @@ export const MENU_ITEMS = [
     category: "추가 사리",
     price: 6000,
     desc: "기본에 충실하고 싶다면? 고래만의 맛있는 수제 햄으로 찌개를 더 팍 채워보세요.",
-    image: "/images/sari_ham.png",
+    image: "/images/sari_ham.webp",
     spicyLevel: 0,
     ingredients: ["수제 햄"]
   },
@@ -347,7 +347,7 @@ export const MENU_ITEMS = [
     category: "추가 사리",
     price: 6000,
     desc: "기본에 충실하고 싶다면? 고래만의 맛있는 수제 소시지로 찌개를 더 팍 채워보세요.",
-    image: "/images/sari_sausage.png",
+    image: "/images/sari_sausage.webp",
     spicyLevel: 0,
     ingredients: ["수제 소시지"]
   },
@@ -357,7 +357,7 @@ export const MENU_ITEMS = [
     category: "추가 사리",
     price: 3000,
     desc: "한 입에 쏙! 촉촉한 물만두가 부대찌개 골라 먹는 재미를 두 배로 올려줍니다.",
-    image: "/images/sari_dumpling.png",
+    image: "/images/sari_dumpling.webp",
     spicyLevel: 0,
     ingredients: ["물만두 15개"]
   },
@@ -367,7 +367,7 @@ export const MENU_ITEMS = [
     category: "추가 사리",
     price: 3000,
     desc: "고기 육수에 버섯의 향긋함이 더해지면 국물이 훨씬 시원하고 깔끔해집니다.",
-    image: "/images/sari_mushroom.png",
+    image: "/images/sari_mushroom.webp",
     spicyLevel: 0,
     ingredients: ["표고버섯", "느타리버섯"]
   },
@@ -377,7 +377,7 @@ export const MENU_ITEMS = [
     category: "추가 사리",
     price: 2000,
     desc: "무료 라면사리와는 차원이 다른 매력! 진한 육수를 팍 빨아들인 쫄깃한 별미입니다.",
-    image: "/images/sari_glass_noodle.png",
+    image: "/images/sari_glass_noodle.webp",
     spicyLevel: 0,
     ingredients: ["당면 사리"]
   },
@@ -387,7 +387,7 @@ export const MENU_ITEMS = [
     category: "추가 사리",
     price: 2000,
     desc: "햄을 더 드리기 위해 뺐던 바로 그 떡! 쫀득한 떡 사리가 아쉬우셨다면 추가해 보세요.",
-    image: "/images/sari_rice_cake.png",
+    image: "/images/sari_rice_cake.webp",
     spicyLevel: 0,
     ingredients: ["떡 사리"]
   },
@@ -397,7 +397,7 @@ export const MENU_ITEMS = [
     category: "추가 사리",
     price: 1000,
     desc: "얼큰한 국물을 훨씬 더 부드럽고 진하게 만들어 주는 마법의 한 장!",
-    image: "/images/sari_cheese.png",
+    image: "/images/sari_cheese.webp",
     spicyLevel: 0,
     ingredients: ["체다 치즈 1장"]
   },
@@ -407,7 +407,7 @@ export const MENU_ITEMS = [
     category: "추가 사리",
     price: 1000,
     desc: "진한 부대찌개 국물에 밥과 함께 쓱쓱 비벼 먹을 때 절대 빠질 수 없는 필수템!",
-    image: "/images/sari_fried_egg.png",
+    image: "/images/sari_fried_egg.webp",
     spicyLevel: 0,
     ingredients: ["계란후라이 1개"]
   },
@@ -419,7 +419,7 @@ export const MENU_ITEMS = [
     category: "음료 및 주류",
     price: 2000,
     desc: "얼큰하고 진한 부대찌개와 환상 궁합! 톡 쏘는 청량감의 오리지널 코카콜라",
-    image: "/images/beverage_coke.png",
+    image: "/images/beverage_coke.webp",
     spicyLevel: 0
   },
   {
@@ -428,7 +428,7 @@ export const MENU_ITEMS = [
     category: "음료 및 주류",
     price: 2000,
     desc: "부담 없는 칼로리로 가볍고 깔끔하게 즐기는 제로 코카콜라",
-    image: "/images/beverage_coke_zero.png",
+    image: "/images/beverage_coke_zero.webp",
     spicyLevel: 0
   },
   {
@@ -437,7 +437,7 @@ export const MENU_ITEMS = [
     category: "음료 및 주류",
     price: 2000,
     desc: "맑고 깨끗한 맛! 식사 후 입안을 상쾌하게 정돈해 주는 칠성사이다",
-    image: "/images/beverage_chilsung.png",
+    image: "/images/beverage_chilsung.webp",
     spicyLevel: 0
   },
   {
@@ -446,7 +446,7 @@ export const MENU_ITEMS = [
     category: "음료 및 주류",
     price: 2000,
     desc: "달콤 상큼한 파인애플 향이 매력적인 인기 탄산음료",
-    image: "/images/beverage_fanta.png",
+    image: "/images/beverage_fanta.webp",
     spicyLevel: 0
   },
   {
@@ -455,7 +455,7 @@ export const MENU_ITEMS = [
     category: "음료 및 주류",
     price: 2000,
     desc: "세계 3대 광천수 초정약수로 만든 청량하고 깔끔한 탄산의 원조",
-    image: "/images/beverage_sparkling.png",
+    image: "/images/beverage_sparkling.webp",
     spicyLevel: 0
   },
   {
@@ -464,7 +464,7 @@ export const MENU_ITEMS = [
     category: "음료 및 주류",
     price: 5000,
     desc: "깨끗하고 부드러운 대한민국 대표 소주",
-    image: "/images/liquor_chamisul.png",
+    image: "/images/liquor_chamisul.webp",
     spicyLevel: 0
   },
   {
@@ -473,7 +473,7 @@ export const MENU_ITEMS = [
     category: "음료 및 주류",
     price: 5000,
     desc: "초깔끔한 맛과 부드러운 목넘김의 원조 소주",
-    image: "/images/liquor_jinro.png",
+    image: "/images/liquor_jinro.webp",
     spicyLevel: 0
   },
   {
@@ -482,7 +482,7 @@ export const MENU_ITEMS = [
     category: "음료 및 주류",
     price: 5000,
     desc: "대관령 기슭 암반수로 만들어 부드러운 소주",
-    image: "/images/liquor_chumchurum.png",
+    image: "/images/liquor_chumchurum.webp",
     spicyLevel: 0
   },
   {
@@ -491,7 +491,7 @@ export const MENU_ITEMS = [
     category: "음료 및 주류",
     price: 5000,
     desc: "충북 청주 지역의 맑고 깨끗한 시원 소주",
-    image: "/images/liquor_c1.png",
+    image: "/images/liquor_c1.webp",
     spicyLevel: 0
   },
   {
@@ -500,7 +500,7 @@ export const MENU_ITEMS = [
     category: "음료 및 주류",
     price: 5000,
     desc: "생맥주의 신선함과 극강의 청량감을 자랑하는 국민 맥주",
-    image: "/images/liquor_cass.png",
+    image: "/images/liquor_cass.webp",
     spicyLevel: 0
   },
   {
@@ -509,41 +509,12 @@ export const MENU_ITEMS = [
     category: "음료 및 주류",
     price: 5000,
     desc: "청정 라거 100% 리얼 탄산의 시원한 맥주",
-    image: "/images/liquor_terra.png",
+    image: "/images/liquor_terra.webp",
     spicyLevel: 0
   }
 
 
 
-
-];
-
-export const REVIEWS = [
-  {
-    id: 1,
-    name: "김태희 님",
-    rating: 5,
-    date: "2026.07.24",
-    comment: "수제햄이라 자극적이지 않고 짜지 않아서 아이들과 먹기 너무 좋았어요! 버섯 육수의 깔끔하고 깊은 맛이 감동입니다.",
-    menu: "고래정통 꽃부대찌개"
-  },
-  {
-    id: 2,
-    name: "박준서 님",
-    rating: 5,
-    date: "2026.07.22",
-    comment: "부대찌개 매니아인데 단연 1등입니다. 햄 양이 정말 고래만큼 푸짐하고 라면사리와 밥이 무한이라 가성비 최고예요.",
-    menu: "소고기햄대왕꽃부대전골"
-  },
-
-  {
-    id: 3,
-    name: "이수진 님",
-    rating: 5,
-    date: "2026.07.19",
-    comment: "매장 분위기도 정갈하고 따뜻하며 직원의 친절한 설명이 인상깊었습니다. 부대전골 다 먹고 대왕꽃 소불고기 꼭 드세요!",
-    menu: "고래 대왕꽃 소불고기"
-  }
 
 ];
 

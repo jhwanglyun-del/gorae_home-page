@@ -1,8 +1,24 @@
-import React from 'react';
-import { X, Flame, Sparkles, ShoppingBag } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { X, Flame } from 'lucide-react';
+import { BRAND_INFO } from '../data/mockData';
 
-export default function MenuDetailModal({ item, onClose, onOrder }) {
-  if (!item) return null;
+export default function MenuDetailModal({ item, onClose }) {
+  const closeRef = useRef(null);
+
+  // 열리면 닫기 버튼으로 초점을 옮기고, Esc로 닫고, 닫히면 원래 자리로 돌려보냄
+  useEffect(() => {
+    const opener = document.activeElement;
+    const onKey = (event) => { if (event.key === 'Escape') onClose(); };
+    closeRef.current?.focus();
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+      opener?.focus?.({ preventScroll: true });
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div 
@@ -24,13 +40,18 @@ export default function MenuDetailModal({ item, onClose, onOrder }) {
     >
       <div 
         onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label={item.name}
         style={{
+          maxHeight: '90vh',
+          overflowY: 'auto',
+          wordBreak: 'keep-all',
           backgroundColor: '#FFFFFF',
           borderRadius: '16px',
           width: '100%',
           maxWidth: '520px',
           boxShadow: '0 20px 40px rgba(0,0,0,0.2)',
-          overflow: 'hidden',
           border: '1px solid var(--border-light)',
           animation: 'fadeIn 0.3s ease'
         }}
@@ -44,11 +65,14 @@ export default function MenuDetailModal({ item, onClose, onOrder }) {
               width: '100%', 
               height: '100%', 
               objectFit: item.category === '음료 및 주류' ? 'contain' : 'cover', 
-              objectPosition: 'center',
+              objectPosition: item.imagePosition || 'center',
               padding: item.category === '음료 및 주류' ? '1rem' : '0'
             }}
           />
           <button
+            ref={closeRef}
+            type="button"
+            aria-label="닫기"
             onClick={onClose}
             style={{
               position: 'absolute',
@@ -57,38 +81,20 @@ export default function MenuDetailModal({ item, onClose, onOrder }) {
               backgroundColor: 'rgba(0,0,0,0.6)',
               color: '#FFFFFF',
               borderRadius: '50%',
-              width: '32px',
-              height: '32px',
+              width: '44px',
+              height: '44px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
             }}
           >
-            <X size={18} />
+            <X size={22} />
           </button>
-          {item.isPopular && (
-            <span style={{
-              position: 'absolute',
-              bottom: '12px',
-              left: '12px',
-              backgroundColor: 'var(--brand-primary)',
-              color: '#FFFFFF',
-              padding: '0.3rem 0.8rem',
-              borderRadius: '20px',
-              fontSize: '0.8rem',
-              fontWeight: 700,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.3rem'
-            }}>
-              <Sparkles size={14} /> 대표 추천 메뉴
-            </span>
-          )}
         </div>
 
         {/* Modal Body */}
         <div style={{ padding: '1.5rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '0.25rem 1rem', marginBottom: '0.5rem' }}>
             <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)' }}>{item.name}</h3>
             <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--brand-primary)' }}>
               {item.servingSize ? <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', fontWeight: 600, marginRight: '0.3rem' }}>{item.servingSize}</span> : null}
@@ -119,17 +125,17 @@ export default function MenuDetailModal({ item, onClose, onOrder }) {
           )}
 
           {/* Ingredients list */}
-          <div style={{
+          {item.ingredients && <div style={{
             backgroundColor: 'var(--bg-primary)',
             padding: '1rem',
             borderRadius: '10px',
             marginBottom: '1.5rem'
           }}>
             <h4 style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--brand-dark)', marginBottom: '0.5rem' }}>
-              주요 정성 재료
+              들어가는 재료
             </h4>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-              {item.ingredients?.map((ing, idx) => (
+              {item.ingredients.map((ing, idx) => (
                 <span
                   key={idx}
                   style={{
@@ -143,21 +149,19 @@ export default function MenuDetailModal({ item, onClose, onOrder }) {
                 >
                   {ing}
                 </span>
-              )) || <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>정성껏 준비한 수제 재료</span>}
+              ))}
             </div>
-          </div>
+          </div>}
 
-          <button
-            onClick={() => {
-              onOrder(item);
-              onClose();
-            }}
-            className="btn btn-primary"
-            style={{ width: '100%', padding: '0.85rem', display: 'flex', gap: '0.5rem' }}
+          <a
+            href={BRAND_INFO.reservationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn"
+            style={{ width: '100%', minHeight: '52px', backgroundColor: 'var(--brand-primary)', color: '#1E1E1E', fontSize: '1.0625rem', fontWeight: 700 }}
           >
-            <ShoppingBag size={18} />
-            <span>테이블 예약 및 주문 문의하기</span>
-          </button>
+            네이버로 예약하기
+          </a>
         </div>
       </div>
     </div>

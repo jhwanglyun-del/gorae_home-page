@@ -235,6 +235,10 @@ export default function AdminPage({ onNavigate }) {
       {/* RIGHT MAIN CONTENT AREA */}
       <main style={{ flex: 1, overflowY: 'auto', padding: '2rem 2.5rem' }}>
 
+        <p role="note" style={{ backgroundColor: '#FEF3C7', color: '#5A4400', padding: '0.9rem 1.25rem', borderRadius: '8px', marginBottom: '1.25rem', fontWeight: 600 }}>
+          이 화면의 고객·매출·포인트 숫자는 모두 화면 구성을 위한 예시입니다. 홈페이지 예약은 네이버 예약과 전화로 들어옵니다.
+        </p>
+
         {/* Top Header Bar */}
         <header style={{
           display: 'flex',
@@ -271,7 +275,7 @@ export default function AdminPage({ onNavigate }) {
               gap: '0.4rem'
             }}>
               <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#03C75A' }}></span>
-              영업 중 (11:00~21:30)
+              영업시간 10:30~21:20
             </span>
 
             <button
